@@ -25,7 +25,12 @@ const splineSansMono = Spline_Sans_Mono({
   display: 'swap',
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const ogImage = `${basePath}/imgs/hero_yoga_balance.webp`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: siteInfo.title,
   description: siteInfo.description,
   openGraph: {
@@ -36,7 +41,7 @@ export const metadata: Metadata = {
     siteName: siteInfo.brandName,
     images: [
       {
-        url: '/imgs/hero_yoga_balance.webp',
+        url: ogImage,
         width: 1600,
         height: 1200,
         alt: siteInfo.title,
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteInfo.title,
     description: siteInfo.description,
-    images: ['/imgs/hero_yoga_balance.webp'],
+    images: [ogImage],
   },
 };
 

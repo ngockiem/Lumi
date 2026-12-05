@@ -31,7 +31,9 @@
 │   ├── app/
 │   │   ├── globals.css         # Design tokens & keyframes Tailwind CSS v4
 │   │   ├── layout.tsx          # Root layout, Google Fonts & SEO Metadata
-│   │   └── page.tsx            # Trang chủ lắp ghép & lazy-load section
+│   │   ├── page.tsx            # Trang chủ lắp ghép & lazy-load section
+│   │   ├── icon.png            # Favicon (128x128) chuyển từ design/favicon.png
+│   │   └── apple-icon.png      # Apple touch icon (180x180)
 │   ├── components/             # Các component giao diện (Header, Hero, Courses, Rooms, ...)
 │   └── data/
 │       ├── lumiData.js         # File JS lưu trữ toàn bộ data trang web
@@ -49,6 +51,8 @@ npm run dev
 
 Mở trình duyệt tại `http://localhost:3000`.
 
+> **Lưu ý về `NEXT_PUBLIC_SITE_URL`:** biến này dùng để tạo URL tuyệt đối cho Open Graph/Twitter Card. Khi deploy, nên set bằng domain thật, ví dụ `NEXT_PUBLIC_SITE_URL=https://lumi.example.com`. Nếu không set, mặc định là `http://localhost:3000`.
+
 ## Build & Deploy (GitHub Pages / Cloudflare Pages)
 
 Build bản tĩnh (xuất ra thư mục `out/`):
@@ -57,9 +61,20 @@ Build bản tĩnh (xuất ra thư mục `out/`):
 npm run build
 ```
 
+Xem thử bản build tĩnh ở local (serve thư mục `out/` tại `http://localhost:3000`):
+
+```bash
+npm start
+```
+
 - **Cloudflare Pages:**
   - Build command: `npm run build`
   - Build output directory: `out`
-- **GitHub Pages:**
+- **GitHub Pages (tự động qua GitHub Actions):**
+  - Workflow `.github/workflows/deploy.yml` sẽ tự build và deploy mỗi khi push lên nhánh `main`.
+  - Lần đầu tiên: vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
+  - Repo này được deploy tại `https://ngockiem.github.io/Lumi/`, nên workflow đã set sẵn `NEXT_PUBLIC_BASE_PATH=/Lumi`.
+  - Nếu đổi tên repo, nhớ cập nhật `NEXT_PUBLIC_BASE_PATH` trong workflow cho khớp.
+- **Build thủ công:**
   - Nếu deploy ở custom domain hoặc root: dùng lệnh `npm run build` và đẩy nội dung thư mục `out/`.
   - Nếu deploy dưới subpath `https://<username>.github.io/<repo>/`: build với biến môi trường `NEXT_PUBLIC_BASE_PATH=/<repo> npm run build`.

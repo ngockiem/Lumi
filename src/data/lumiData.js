@@ -21,9 +21,9 @@ export const siteInfo = {
   contact: {
     address: '128 Đường Phan Trung, P. Tam Hiệp, TP. Biên Hòa',
     oldAddress: '128 Đường Phan Trung, P. Tân Mai, TP. Biên Hòa',
-    hotline: '0908 426 815',
-    facebookUrl: 'https://facebook.com',
-    facebookLabel: 'fb.com/lumistudiobienhoa',
+    hotline: '0908 425 xxx',
+    facebookUrl: 'https://facebook.com/nklamweb',
+    facebookLabel: 'fb.com/nklamweb',
     mapsUrl: 'https://maps.google.com/?q=128+Phan+Trung,+Tan+Mai,+Bien+Hoa',
   },
   copyright: '© 2026 Lumi Boutique Studio · Dành riêng cho phái nữ · Trang demo bởi NK Web',
@@ -348,3 +348,34 @@ export const experienceOptions = [
   { value: 'Đã từng tập trước đây', label: 'Đã từng tập trước đây' },
   { value: 'Đang tập đều hàng tuần', label: 'Đang tập đều hàng tuần' },
 ];
+
+/*
+ * Static export + GitHub Pages subpath: next/image with `unoptimized: true`
+ * doesn't prepend `basePath` to local image paths, so do it manually here.
+ * Khi build với NEXT_PUBLIC_BASE_PATH=/Lumi, mọi ảnh sẽ trỏ tới /Lumi/imgs/...
+ */
+const assetPrefix = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+if (assetPrefix) {
+  const prefix = (path) => `${assetPrefix}${path}`;
+
+  siteInfo.logo.src = prefix(siteInfo.logo.src);
+  siteInfo.demoNotice.logoSrc = prefix(siteInfo.demoNotice.logoSrc);
+  heroDesktopQuadrants.forEach((item) => {
+    item.src = prefix(item.src);
+  });
+  heroMobilePanels.forEach((item) => {
+    item.src = prefix(item.src);
+  });
+  courses.forEach((item) => {
+    item.img = prefix(item.img);
+  });
+  studioRooms.forEach((item) => {
+    item.src = prefix(item.src);
+  });
+  instructors.forEach((item) => {
+    item.src = prefix(item.src);
+  });
+  visitImages.storefront.src = prefix(visitImages.storefront.src);
+  visitImages.map.src = prefix(visitImages.map.src);
+}
