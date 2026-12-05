@@ -33,9 +33,11 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          # Repo được deploy tại https://<user>.github.io/<repo>/
-          NEXT_PUBLIC_BASE_PATH: /Lumi
-          NEXT_PUBLIC_SITE_URL: https://ngockiem.github.io
+          # Custom domain chạy ở gốc https://lumi.nklamweb.com/ nên KHÔNG dùng basePath.
+          # Nếu quay lại deploy dạng https://<user>.github.io/<repo>/ thì set biến
+          # NEXT_PUBLIC_BASE_PATH trong Settings → Secrets and variables → Actions → Variables.
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://lumi.nklamweb.com' }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

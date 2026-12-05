@@ -73,8 +73,9 @@ npm start
 - **GitHub Pages (tự động qua GitHub Actions):**
   - Workflow `.github/workflows/deploy.yml` sẽ tự build và deploy mỗi khi push lên nhánh `main`.
   - Lần đầu tiên: vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
-  - Repo này được deploy tại `https://ngockiem.github.io/Lumi/`, nên workflow đã set sẵn `NEXT_PUBLIC_BASE_PATH=/Lumi`.
-  - Nếu đổi tên repo, nhớ cập nhật `NEXT_PUBLIC_BASE_PATH` trong workflow cho khớp.
+  - **Custom domain hiện tại:** `https://lumi.nklamweb.com/` (chạy ở gốc nên `NEXT_PUBLIC_BASE_PATH` để trống). File `public/CNAME` giữ custom domain qua mỗi lần deploy.
+  - Nếu muốn quay lại deploy dạng subpath `https://<user>.github.io/<repo>/`: tạo biến `NEXT_PUBLIC_BASE_PATH=/<repo>` trong **Settings → Secrets and variables → Actions → Variables** rồi push lại.
+  - Nếu dùng Cloudflare DNS cho custom domain: record `CNAME lumi → ngockiem.github.io`, nên để **Proxy status = DNS only (đám mây xám)** để GitHub cấp SSL ổn định.
 - **Build thủ công:**
   - Nếu deploy ở custom domain hoặc root: dùng lệnh `npm run build` và đẩy nội dung thư mục `out/`.
   - Nếu deploy dưới subpath `https://<username>.github.io/<repo>/`: build với biến môi trường `NEXT_PUBLIC_BASE_PATH=/<repo> npm run build`.
